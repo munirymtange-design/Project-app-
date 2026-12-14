@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Miradi Pocket</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#14532d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="claude:search" content="Miradi Pocket is a mobile-first learning app on project planning and management for community development, in Swahili and English. It covers project design, project life cycle, terms of reference (TOR), monitoring and evaluation, project psychology and project quality, with a TOR builder, stage checklists, quizzes, contact and subscribe pages. Green and gold theme.">
+<style>
+:root{--bg:#faf7f0;--card:#fff;--ink:#1f2a1f;--mut:#667064;--pri:#166534;--priInk:#fff;--acc:#c58a00;--line:#e6e0d0;--soft:#e8f3e8;--h1:#14532d;--h2:#1f7a3f;--ok:#15803d;--bad:#b91c1c}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1710;--card:#16211a;--ink:#eaf1e6;--mut:#9bac98;--pri:#4ade80;--priInk:#052e16;--acc:#facc15;--line:#243427;--soft:#183321;--h1:#0b3a1d;--h2:#14532d;--ok:#4ade80;--bad:#f87171}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overscroll-behavior:none}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{max-width:600px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
+header{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff}
+header h1{font-size:18px;margin:0;display:flex;gap:10px;align-items:center}
+.logo{width:32px;height:32px;border-radius:10px;background:#facc15;color:#14532d;display:grid;place-items:center;font-size:18px}
+.lang{display:flex;border:1px solid rgba(255,255,255,.45);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;color:#fff;padding:6px 12px;font-weight:700;font-size:13px}
+.lang button.on{background:#facc15;color:#14532d}
+main{flex:1;overflow-y:auto;padding:16px;-webkit-overflow-scrolling:touch}
+nav{display:grid;grid-template-columns:repeat(6,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;background:none;color:var(--mut);padding:8px 0 7px;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+nav button span{font-size:20px;line-height:1}
+nav button.on{color:var(--pri);font-weight:800}
+h2{font-size:21px;margin:0 0 4px}
+h3{font-size:14px;margin:20px 0 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.sub{color:var(--mut);margin:0 0 14px;font-size:14.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff;border-radius:20px;padding:20px 18px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero h2{font-size:24px;line-height:1.2}
+.hero p{margin:8px 0 14px;opacity:.92;font-size:14.5px}
+.hero:after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:rgba(250,204,21,.22)}
+.row{display:flex;gap:10px;align-items:center}
+.grow{flex:1;min-width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:0;border-radius:12px;background:var(--pri);color:var(--priInk);padding:12px 16px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit}
+.btn.gold{background:#facc15;color:#14532d}
+.btn.ghost{background:var(--soft);color:var(--pri)}
+.btn.bad{background:none;color:var(--bad)}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:10px}
+.btn.block{width:100%}
+.btn.off{opacity:.5;pointer-events:none}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 12px;font:inherit}
+textarea{min-height:84px;resize:vertical}
+label.f{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px;font-weight:600}
+.tile{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:13px;margin-bottom:10px;font:inherit;position:relative}
+.tile .ic{width:46px;height:46px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:23px;flex:none}
+.tile b{display:block}.tile small{color:var(--mut)}
+.tile .ck{position:absolute;right:12px;top:12px;color:var(--ok);font-weight:800}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.stat b{font-size:24px;display:block;color:var(--pri)}
+.stat small{color:var(--mut)}
+.pt{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.pt:last-child{border:0}
+.pt i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--pri);color:var(--priInk);font-style:normal;font-weight:800;font-size:13px;display:grid;place-items:center;margin-top:2px}
+.tip{background:color-mix(in srgb,var(--acc) 15%,var(--card));border-left:4px solid var(--acc);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:14.5px}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;margin-bottom:8px;font:inherit}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:9px 0}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+.chk.done span{text-decoration:line-through;opacity:.55}
+.prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--acc));transition:width .3s}
+.note{font-size:12.5px;color:var(--mut)}
+pre{white-space:pre-wrap;word-break:break-word;font:13.5px/1.55 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0}
+.contact{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px}
+.contact .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:22px;flex:none;color:#fff}
+.contact b{display:block}.contact small{color:var(--mut);word-break:break-all}
+.contact.off{opacity:.55;pointer-events:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:14px}
+.chip.on{background:var(--pri);color:var(--priInk);border-color:var(--pri)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;max-width:88%}
+.av{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--h1),var(--h2));color:#facc15;display:grid;place-items:center;font-size:34px;font-weight:800;margin:0 auto 10px}
+</style>
+<div id="app">
+  <header>
+    <h1><span class="logo">🌱</span><span>Miradi Pocket</span></h1>
+    <div class="lang" id="langsw"></div>
+  </header>
+  <main id="view"></main>
+  <nav id="nav"></nav>
+</div>
+<script>
+"use strict";
+const AUTHOR={name:"Muniry Mtange",email:"hajimzee531@gmail.com",phone:"0613836705",intl:"255613836705",ig:"",fb:""};
+const $=s=>document.querySelector(s);
+function h(tag,props,...kids){
+  const e=document.createElement(tag);
+  for(const k in (props||{})){
+    const v=props[k];
+    if(k==='class')e.className=v;
+    else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);
+    else if(k==='value')e.value=v;
+    else if(k==='checked')e.checked=!!v;
+    else if(v===true)e.setAttribute(k,'');
+    else if(v!==false&&v!=null)e.setAttribute(k,v);
+  }
+  for(const c of kids.flat(2)){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}
+  return e;
+}
+const mem={};
+const S={
+  get(k,d){try{const v=localStorage.getItem('mp.'+k);if(v!=null)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:d},
+  set(k,v){mem[k]=v;try{localStorage.setItem('mp.'+k,JSON.stringify(v))}catch(e){}}
+};
+let lang=S.get('lang','sw');
+const T=(sw,en)=>lang==='sw'?sw:en;
+const L=x=>typeof x==='string'?x:Array.isArray(x)?x[lang==='sw'?0:1]:x[lang];
+function toast(m){const t=h('div',{class:'toast'},m);document.body.append(t);setTimeout(()=>t.remove(),2600)}
+function openLink(url){const a=h('a',{href:url,target:'_blank',rel:'noopener'});document.body.append(a);a.click();a.remove()}
+
+/* ---------- content ---------- */
+const TOPICS=[
+{id:'design',ic:'📐',n:['Usanifu wa Mradi','Project Design'],
+ sum:['Usanifu wa mradi hugeuza tatizo la jamii kuwa mpango wazi unaotekelezeka.','Project design turns a community problem into a clear, workable plan.'],
+ pts:[
+  ['Uchambuzi wa tatizo: Tumia mti wa matatizo (problem tree) kutambua tatizo kuu, visababishi na athari zake pamoja na jamii.','Problem analysis: Use a problem tree to find the core problem, its causes and effects, together with the community.'],
+  ['Uchambuzi wa wadau: Orodhesha wadau wote (jamii, serikali za mitaa, wafadhili, taasisi) na nguvu na maslahi yao.','Stakeholder analysis: List everyone involved (community, local government, donors, institutions) and their influence and interest.'],
+  ['Mti wa malengo: Geuza kila tatizo kuwa lengo chanya, kisha chagua mkakati unaowezekana kwa rasilimali zilizopo.','Objective tree: Turn each problem into a positive objective, then choose a realistic strategy.'],
+  ['Mfumo wa kimantiki (Logframe): Jedwali la Lengo kuu, Matokeo, Pato, Shughuli, Viashiria, Vyanzo vya uthibitisho na Dhana.','Logical framework (Logframe): A matrix of Goal, Outcomes, Outputs, Activities, Indicators, Means of verification and Assumptions.'],
+  ['Mpango kazi na bajeti: Gawa shughuli kwa muda, wahusika na gharama; weka akiba ya dharura.','Work plan and budget: Assign activities to dates, people and costs; keep a contingency.'],
+  ['Hatari na dhana: Tambua hatari (hali ya hewa, siasa, fedha) na jinsi ya kuzipunguza.','Risks and assumptions: Identify risks (weather, politics, funding) and how to reduce them.'],
+  ['Ushirikishwaji wa jamii: Jamii ishiriki tangu usanifu ili mradi uwe na umiliki na udumu.','Community participation: Involve the community from the design stage so the project is owned and lasts.']],
+ tip:['Mradi mzuri huanza na swali: tatizo ni la nani, na nani anaamua suluhisho?','A good project starts with: whose problem is it, and who decides the solution?'],
+ q:[{q:['Chombo kipi kinaonyesha visababishi na athari za tatizo?','Which tool shows the causes and effects of a problem?'],o:[['Mti wa matatizo','Problem tree'],['Bajeti','Budget'],['Ripoti ya fedha','Financial report'],['Mkataba','Contract']],a:0},
+    {q:['Logframe inaonyesha nini?','What does a logframe show?'],o:[['Malengo, matokeo, shughuli na viashiria','Goals, outcomes, activities and indicators'],['Orodha ya mishahara tu','Only a salary list'],['Tarehe za sikukuu','Public holidays'],['Anwani za wafanyakazi','Staff addresses']],a:0}]},
+{id:'cycle',ic:'🔄',n:['Mzunguko wa Maisha ya Mradi','Project Life Cycle'],
+ sum:['Kila mradi hupitia hatua zinazofuatana kutoka wazo hadi kukamilika na kujifunza.','Every project moves through stages, from idea to completion and learning.'],
+ pts:[
+  ['Utambuzi (Identification): Kubaini mahitaji ya jamii na wazo la mradi; fanya upembuzi wa awali.','Identification: Find community needs and the project idea; do a first feasibility check.'],
+  ['Usanifu na Mipango (Planning): Kuandaa logframe, bajeti, mpango kazi na TOR, kisha kupata idhini au ufadhili.','Planning: Prepare the logframe, budget, work plan and TOR, then secure approval or funding.'],
+  ['Utekelezaji (Implementation): Kutekeleza shughuli, kusimamia timu, rasilimali na mawasiliano.','Implementation: Carry out activities and manage the team, resources and communication.'],
+  ['Ufuatiliaji na Udhibiti: Kupima maendeleo kila wakati na kurekebisha mapema kabla tatizo halijakua.','Monitoring and Control: Measure progress all the time and correct early before problems grow.'],
+  ['Kufunga (Closure): Kukabidhi mradi kwa jamii, ripoti ya mwisho, kufunga hesabu na kuhifadhi nyaraka.','Closure: Hand the project over to the community, write the final report, close accounts and file documents.'],
+  ['Tathmini na Mafunzo: Kupima matokeo na athari, kisha kuandika mafunzo kwa miradi ijayo.','Evaluation and Learning: Measure results and impact, then record lessons for future projects.'],
+  ['Uendelevu: Fikiria udumu wa mradi baada ya ufadhili kuisha tangu hatua ya kwanza.','Sustainability: Think from the very first stage about how the project lasts after funding ends.']],
+ tip:['Hatua hazifuati mstari tu; mafunzo ya ufuatiliaji hurudi kwenye mipango.','Stages are not a straight line; lessons from monitoring feed back into planning.'],
+ q:[{q:['Kukabidhi mradi kwa jamii hufanyika katika hatua ipi?','In which stage is the project handed to the community?'],o:[['Kufunga','Closure'],['Utambuzi','Identification'],['Usanifu','Design'],['Ununuzi','Procurement']],a:0},
+    {q:['Kubaini mahitaji ya jamii ni sehemu ya hatua gani?','Finding community needs belongs to which stage?'],o:[['Utambuzi','Identification'],['Kufunga','Closure'],['Tathmini ya mwisho','Final evaluation'],['Ukaguzi wa fedha','Financial audit']],a:0}]},
+{id:'tor',ic:'📝',n:['TOR (Terms of Reference)','TOR (Terms of Reference)'],
+ sum:['TOR ni waraka unaoeleza kazi, malengo, matokeo na masharti ya kazi au mradi.','A TOR is a document that sets out the work, objectives, results and conditions of an assignment or project.'],
+ pts:[
+  ['Matumizi: Hutumika kuajiri mshauri, kufanya tathmini, kuunda kamati au kuongoza mradi.','Uses: To hire a consultant, run an evaluation, form a committee or guide a project.'],
+  ['Usuli (Background): Eleza mradi, shirika na kwa nini kazi hii inahitajika.','Background: Describe the project, the organization and why this work is needed.'],
+  ['Malengo na wigo: Eleza kazi itafanya nini na isichofanya.','Objectives and scope: State what the work will and will not cover.'],
+  ['Mbinu na matokeo (Deliverables): Taja njia za kazi na bidhaa zitakazowasilishwa, kila moja ikiwa na tarehe.','Methodology and deliverables: List the methods and the products to be delivered, each with a date.'],
+  ['Muda, timu na sifa: Ratiba ya kazi, idadi ya watu na sifa zinazohitajika.','Timeline, team and qualifications: The schedule, number of people and the skills required.'],
+  ['Taarifa, bajeti na tathmini: Nani anasimamia, ripoti zipi, malipo yakoje, na vigezo vya kuchagua mtoa huduma.','Reporting, budget and evaluation: Who supervises, which reports, how payment works, and how bidders are scored.'],
+  ['Pitia na wadau: Soma TOR pamoja na wahusika kabla ya kuitoa.','Review with stakeholders: Read the TOR with those involved before issuing it.']],
+ tip:['TOR isiyo wazi huzaa kazi isiyo na ubora. Tumia zana ya TOR kwenye kichupo cha Zana.','A vague TOR gives vague results. Try the TOR builder in the Tools tab.'],
+ q:[{q:['Ni kipi si sehemu ya kawaida ya TOR?','What is NOT a normal part of a TOR?'],o:[['Wigo wa kazi','Scope of work'],['Matokeo yanayotarajiwa','Deliverables'],['Ratiba','Timeline'],['Picha za likizo','Holiday photos']],a:3},
+    {q:['TOR hutumika kwa nini?','What is a TOR used for?'],o:[['Kueleza kazi, malengo na masharti','To define the work, goals and conditions'],['Kupika chakula','To cook food'],['Kupima mvua','To measure rainfall'],['Kuchora ramani ya dunia','To draw a world map']],a:0}]},
+{id:'me',ic:'📊',n:['Ufuatiliaji na Tathmini (M&E)','Monitoring & Evaluation (M&E)'],
+ sum:['M&E hukusaidia kujua kama mradi unafanikiwa na kujifunza kutokana na matokeo.','M&E helps you know whether the project is working and learn from the results.'],
+ pts:[
+  ['Ufuatiliaji (Monitoring): Kukusanya taarifa mfululizo wakati mradi unaendelea ili kuona kama mpango unafuatwa.','Monitoring: Collect information continuously during the project to see if the plan is being followed.'],
+  ['Tathmini (Evaluation): Kupima kwa kina mafanikio, athari na uendelevu, mara nyingi katikati au mwishoni.','Evaluation: A deeper look at success, impact and sustainability, usually at mid-term or the end.'],
+  ['Viashiria SMART: Specific, Measurable, Achievable, Relevant, Time-bound (Mahususi, Vinapimika, Vinawezekana, Vinahusika, Vina muda).','SMART indicators: Specific, Measurable, Achievable, Relevant, Time-bound.'],
+  ['Msingi (Baseline): Hali kabla ya mradi. Bila baseline huwezi kuonyesha mabadiliko yaliyotokea.','Baseline: The situation before the project. Without it you cannot show what changed.'],
+  ['Zana za data: Dodoso, mahojiano, majadiliano ya vikundi (FGD), uchunguzi na rekodi za mradi.','Data tools: Questionnaires, interviews, focus group discussions (FGD), observation and project records.'],
+  ['Vigezo vya tathmini (OECD-DAC): Umuhimu, Mshikamano, Ufanisi, Ufanisi wa gharama, Athari na Uendelevu.','Evaluation criteria (OECD-DAC): Relevance, Coherence, Effectiveness, Efficiency, Impact and Sustainability.'],
+  ['Maoni ya jamii: Weka njia salama za malalamiko na maoni, na utumie matokeo kufanya maamuzi.','Community feedback: Provide safe ways to give complaints and feedback, and use findings to decide.']],
+ tip:['Kinachopimwa ndicho kinachosimamiwa.','What gets measured gets managed.'],
+ q:[{q:['Hali ya awali kabla ya mradi inaitwa nini?','What do we call the situation before the project starts?'],o:[['Baseline','Baseline'],['Endline','Endline'],['Bajeti','Budget'],['Ripoti','Report']],a:0},
+    {q:['Herufi S katika SMART inamaanisha nini?','What does S in SMART stand for?'],o:[['Specific (Mahususi)','Specific'],['Simple','Simple'],['Secret','Secret'],['Short','Short']],a:0}]},
+{id:'psy',ic:'🧠',n:['Saikolojia ya Mradi','Project Psychology'],
+ sum:['Miradi inafanikiwa kupitia watu. Kuelewa tabia na hisia za watu ni nusu ya kazi.','Projects succeed through people. Understanding behaviour and feelings is half the work.'],
+ pts:[
+  ['Motisha: Watu hushiriki zaidi wanapoona manufaa, kutambuliwa na kuheshimiwa, si fedha pekee.','Motivation: People take part more when they see benefit, recognition and respect, not money alone.'],
+  ['Hatua za timu (Tuckman): Forming, Storming, Norming, Performing na Adjourning.','Team stages (Tuckman): Forming, Storming, Norming, Performing and Adjourning.'],
+  ['Mawasiliano: Sikiliza kwanza, tumia lugha ya jamii na toa taarifa mara kwa mara.','Communication: Listen first, use the community’s language and share updates regularly.'],
+  ['Upinzani wa mabadiliko: Hutokana na hofu au kukosa taarifa. Elimisha na shirikisha viongozi wa jamii.','Resistance to change: It comes from fear or lack of information. Educate and involve community leaders.'],
+  ['Migogoro: Tafuta chanzo, sikiliza pande zote na tafuta suluhu ambayo kila upande unashinda.','Conflict: Find the root cause, hear every side and look for a win-win solution.'],
+  ['Uongozi: Kiongozi shirikishi huwasikiliza wengine, kiongozi wa amri huamua haraka. Chagua kulingana na hali.','Leadership: A participative leader listens, a directive leader decides fast. Choose to fit the situation.'],
+  ['Imani na mkazo: Uwazi na kutimiza ahadi hujenga imani; mapumziko hupunguza mkazo na uchovu.','Trust and stress: Openness and kept promises build trust; rest reduces stress and burnout.']],
+ tip:['Mradi ni watu kwanza, shughuli baadaye.','Projects are people first, activities second.'],
+ q:[{q:['Hatua ya timu yenye mivutano na mabishano huitwa nini?','Which team stage has tension and disagreement?'],o:[['Storming','Storming'],['Forming','Forming'],['Performing','Performing'],['Adjourning','Adjourning']],a:0},
+    {q:['Njia bora ya kupunguza upinzani wa jamii?','Best way to reduce community resistance?'],o:[['Kuwashirikisha na kuwaelimisha','Involve and educate them'],['Kuwapuuza','Ignore them'],['Kuficha taarifa','Hide information'],['Kuharakisha bila mashauriano','Rush without consultation']],a:0}]},
+{id:'quality',ic:'✅',n:['Ubora na Usimamizi wa Mradi','Project Quality & Management'],
+ sum:['Usimamizi mzuri hulinda muda, gharama, wigo na ubora kwa pamoja.','Good management protects time, cost, scope and quality together.'],
+ pts:[
+  ['Pembetatu ya mradi: Wigo, Muda na Gharama. Ukibadilisha kimoja, vingine huathirika na ubora uko katikati.','Project triangle: Scope, Time and Cost. Change one and the others move, with quality at the centre.'],
+  ['Ubora: Kukidhi mahitaji na matarajio ya jamii na wafadhili kwa kiwango kilichokubaliwa.','Quality: Meeting the needs and expectations of the community and donors to the agreed standard.'],
+  ['Mzunguko wa PDCA: Plan, Do, Check, Act (Panga, Tekeleza, Kagua, Chukua hatua).','The PDCA cycle: Plan, Do, Check, Act.'],
+  ['QA na QC: Quality Assurance huzuia kasoro kupitia michakato, Quality Control hukagua matokeo.','QA and QC: Quality Assurance prevents defects through processes, Quality Control inspects results.'],
+  ['Usimamizi wa hatari: Tambua, pima uwezekano na athari, punguza na fuatilia kwenye rejista ya hatari.','Risk management: Identify, rate likelihood and impact, reduce and track in a risk register.'],
+  ['Fedha na uwajibikaji: Rekodi kila matumizi, hifadhi risiti na toa ripoti za fedha kwa wakati.','Finance and accountability: Record every expense, keep receipts and report on time.'],
+  ['Ununuzi na mabadiliko: Fanya ununuzi kwa uwazi na ushindani; mabadiliko ya mradi yapitishwe rasmi.','Procurement and change: Buy openly and competitively; approve project changes formally.']],
+ tip:['Ubora hauongezwi mwishoni, hujengwa kila hatua.','Quality is not added at the end, it is built at every step.'],
+ q:[{q:['Vipengele vitatu vya pembetatu ya mradi ni vipi?','What are the three sides of the project triangle?'],o:[['Wigo, muda, gharama','Scope, time, cost'],['Rangi, sauti, ukubwa','Colour, sound, size'],['Jina, umri, mahali','Name, age, place'],['Mvua, jua, upepo','Rain, sun, wind']],a:0},
+    {q:['PDCA inamaanisha nini?','What does PDCA stand for?'],o:[['Plan-Do-Check-Act','Plan-Do-Check-Act'],['Pay-Draft-Count-Approve','Pay-Draft-Count-Approve'],['Prepare-Deliver-Close-Audit','Prepare-Deliver-Close-Audit'],['Plan-Draw-Copy-Add','Plan-Draw-Copy-Add']],a:0}]}
+];
+const STAGES=[
+ ['🔎',['Utambuzi','Identification'],[['Mkutano na jamii kubaini mahitaji','Community meeting to find needs'],['Orodha ya wadau imeandikwa','Stakeholder list written'],['Tatizo kuu limeelezwa wazi','Core problem clearly stated'],['Upembuzi wa awali umefanyika','First feasibility check done']]],
+ ['🧭',['Mipango','Planning'],[['Logframe imeandaliwa','Logframe prepared'],['Bajeti na mpango kazi tayari','Budget and work plan ready'],['TOR zimeandikwa','TOR written'],['Hatari zimeorodheshwa','Risks listed'],['Idhini au ufadhili umepatikana','Approval or funding secured']]],
+ ['🛠️',['Utekelezaji','Implementation'],[['Timu imepewa majukumu','Team roles assigned'],['Mikutano ya mara kwa mara','Regular meetings held'],['Rekodi za fedha zinatunzwa','Financial records kept'],['Jamii inapewa taarifa','Community kept informed']]],
+ ['📈',['M&E','M&E'],[['Viashiria na baseline vimewekwa','Indicators and baseline set'],['Ratiba ya kukusanya data ipo','Data collection schedule exists'],['Ripoti za maendeleo zinatolewa','Progress reports issued'],['Njia ya maoni ya jamii ipo','Community feedback channel exists']]],
+ ['🏁',['Kufunga','Closure'],[['Mradi umekabidhiwa jamii','Handed over to community'],['Ripoti ya mwisho imeandikwa','Final report written'],['Hesabu zimefungwa','Accounts closed'],['Mafunzo yameandikwa','Lessons recorded']]]
+];
+
+/* ---------- navigation ---------- */
+const TABS=[['home','🏠',['Nyumbani','Home']],['learn','📘',['Masomo','Learn']],['tools','🧰',['Zana','Tools']],['about','ℹ️',['Kuhusu','About']],['contact','📞',['Mawasiliano','Contact']],['sub','✉️',['Jiunge','Subscribe']]];
+let tab=S.get('tab','home'),topic=null;
+function go(t,tp){tab=t;topic=tp||null;S.set('tab',t);render();$('#view').scrollTop=0}
+function render(){
+  $('#langsw').replaceChildren(...['sw','en'].map(l=>h('button',{class:lang===l?'on':'',onclick:()=>{lang=l;S.set('lang',l);document.documentElement.lang=l;render()}},l.toUpperCase())));
+  $('#nav').replaceChildren(...TABS.map(t=>h('button',{class:tab===t[0]?'on':'',onclick:()=>go(t[0])},h('span',null,t[1]),T(...t[2]))));
+  const v=$('#view');v.replaceChildren();
+  ({home:vHome,learn:vLearn,tools:vTools,about:vAbout,contact:vContact,sub:vSub}[tab]||vHome)(v);
+}
+
+/* ---------- HOME ---------- */
+function vHome(v){
+  const read=S.get('read',{}),qs=S.get('qs',{});
+  const nread=Object.keys(read).filter(k=>read[k]).length;
+  const best=Object.values(qs);
+  const done=S.get('chk',{});const totalItems=STAGES.reduce((a,s)=>a+s[2].length,0);
+  const doneItems=Object.values(done).filter(Boolean).length;
+  v.append(h('div',{class:'hero'},h('h2',null,T('Panga na simamia miradi ya maendeleo ya jamii','Plan and manage community development projects')),
+    h('p',null,T('Jifunze usanifu wa mradi, TOR, M&E, saikolojia na ubora, popote ulipo.','Learn project design, TOR, M&E, psychology and quality, wherever you are.')),
+    h('button',{class:'btn gold',onclick:()=>go('learn')},T('Anza kujifunza','Start learning')+' →')),
+    h('div',{class:'grid2'},
+      h('div',{class:'stat'},h('b',null,nread+'/'+TOPICS.length),h('small',null,T('Masomo yaliyosomwa','Topics read'))),
+      h('div',{class:'stat'},h('b',null,best.length?Math.round(best.reduce((a,b)=>a+b,0)/best.length)+'%':'–'),h('small',null,T('Wastani wa majaribio','Quiz average'))),
+      h('div',{class:'stat'},h('b',null,doneItems+'/'+totalItems),h('small',null,T('Orodha ya hatua','Stage checklist'))),
+      h('div',{class:'stat'},h('b',null,'🌱'),h('small',null,T('Endelea hivyo!','Keep growing!')))),
+    h('h3',null,T('Masomo','Topics')));
+  TOPICS.forEach(t=>v.append(h('button',{class:'tile',onclick:()=>go('learn',t.id)},h('span',{class:'ic'},t.ic),h('span',{class:'grow'},h('b',null,L(t.n)),h('small',null,L(t.sum).slice(0,64)+'…')),read[t.id]?h('span',{class:'ck'},'✓'):null)));
+  v.append(h('div',{class:'card',style:'text-align:center'},h('b',null,T('Pata masomo na taarifa mpya','Get new lessons and updates')),h('div',{style:'height:10px'}),h('button',{class:'btn block',onclick:()=>go('sub')},'✉️ '+T('Jiunge (Subscribe)','Subscribe'))),
+    h('p',{class:'note',style:'text-align:center'},T('Imetayarishwa na ','Made by ')+AUTHOR.name));
+}
+
+/* ---------- LEARN ---------- */
+function vLearn(v){
+  if(!topic){
+    const read=S.get('read',{}),qs=S.get('qs',{});
+    v.append(h('h2',null,T('Masomo','Learn')),h('p',{class:'sub'},T('Chagua mada, soma, kisha jipime.','Pick a topic, read, then test yourself.')));
+    TOPICS.forEach(t=>v.append(h('button',{class:'tile',onclick:()=>go('learn',t.id)},h('span',{class:'ic'},t.ic),h('span',{class:'grow'},h('b',null,L(t.n)),h('small',null,(read[t.id]?T('Imesomwa','Read'):T('Haijasomwa','Not read'))+(qs[t.id]!=null?' · '+T('Jaribio','Quiz')+' '+qs[t.id]+'%':''))))));
+    return;
+  }
+  const t=TOPICS.find(x=>x.id===topic);const read=S.get('read',{});
+  v.append(h('button',{class:'btn ghost sm',onclick:()=>go('learn')},'← '+T('Masomo yote','All topics')),
+    h('h2',{style:'margin-top:14px'},t.ic+' '+L(t.n)),h('p',{class:'sub'},L(t.sum)),
+    h('div',{class:'card'},t.pts.map((p,i)=>{const s=L(p),k=s.indexOf(':');return h('div',{class:'pt'},h('i',null,i+1),h('div',null,k>0?[h('b',null,s.slice(0,k+1)),s.slice(k+1)]:s))})),
+    h('div',{class:'tip'},'💡 '+L(t.tip)));
+  if(t.id==='tor')v.append(h('button',{class:'btn block',style:'margin-bottom:12px',onclick:()=>{S.set('toolTab','tor');go('tools')}},'📝 '+T('Fungua zana ya TOR','Open the TOR builder')));
+  v.append(h('button',{class:'btn '+(read[t.id]?'ghost':'')+' block',onclick:()=>{read[t.id]=!read[t.id];S.set('read',read);render()}},read[t.id]?'✓ '+T('Nimemaliza kusoma','Marked as read'):T('Weka alama: nimemaliza kusoma','Mark as read')),
+    h('h3',null,T('Jipime','Quick quiz')));
+  const ans={};
+  const box=h('div');v.append(box);
+  const draw=()=>{
+    box.replaceChildren(...t.q.map((q,qi)=>h('div',{class:'card'},h('b',null,(qi+1)+'. '+L(q.q)),h('div',{style:'height:8px'}),
+      q.o.map((o,oi)=>{let c='opt';if(ans[qi]!=null){if(oi===q.a)c+=' ok';else if(oi===ans[qi])c+=' no'}
+        return h('button',{class:c,onclick:()=>{if(ans[qi]!=null)return;ans[qi]=oi;
+          if(Object.keys(ans).length===t.q.length){const sc=t.q.filter((x,i)=>ans[i]===x.a).length;const r=S.get('qs',{});r[t.id]=Math.round(sc/t.q.length*100);S.set('qs',r);toast(T('Alama: ','Score: ')+sc+'/'+t.q.length)}
+          draw()}},L(o))}))));
+  };
+  draw();
+}
+
+/* ---------- TOOLS ---------- */
+function vTools(v){
+  const cur=S.get('toolTab','tor');
+  v.append(h('h2',null,T('Zana','Tools')),h('p',{class:'sub'},T('Zana za vitendo kwa kazi yako ya mradi.','Practical tools for your project work.')),
+    h('div',{class:'chips',style:'margin-bottom:14px'},[['tor',T('Kiunda TOR','TOR builder')],['chk',T('Orodha ya hatua','Stage checklist')]].map(([k,n])=>h('button',{class:'chip'+(cur===k?' on':''),onclick:()=>{S.set('toolTab',k);render()}},n))));
+  (cur==='chk'?toolChk:toolTor)(v);
+}
+function toolChk(v){
+  const st=S.get('chk',{});
+  STAGES.forEach((s,si)=>{
+    const done=s[2].filter((_,i)=>st[si+'-'+i]).length;
+    v.append(h('div',{class:'card'},h('div',{class:'row'},h('b',{class:'grow'},s[0]+' '+L(s[1])),h('span',{class:'note'},done+'/'+s[2].length)),
+      h('div',{class:'prog'},h('i',{style:'width:'+(done/s[2].length*100)+'%'})),
+      s[2].map((it,i)=>h('label',{class:'chk'+(st[si+'-'+i]?' done':'')},h('input',{type:'checkbox',checked:!!st[si+'-'+i],onchange:e=>{st[si+'-'+i]=e.target.checked;S.set('chk',st);render()}}),h('span',null,L(it))))));
+  });
+  v.append(h('button',{class:'btn bad block',onclick:()=>{S.set('chk',{});render()}},T('Futa alama zote','Clear all ticks')));
+}
+const TOR_F=[['title',['Kichwa cha kazi/mradi','Assignment / project title'],1],['org',['Shirika','Organization'],1],['bg',['Usuli (Background)','Background'],3],['obj',['Malengo','Objectives (one per line)'],3],['scope',['Wigo wa kazi','Scope of work'],3],['meth',['Mbinu','Methodology'],2],['deliv',['Matokeo yanayotarajiwa (kila mstari mmoja)','Deliverables (one per line)'],3],['dur',['Muda / Ratiba','Duration / timeline'],1],['qual',['Sifa zinazohitajika','Required qualifications'],2],['rep',['Taarifa na usimamizi','Reporting and supervision'],2],['bud',['Bajeti na malipo','Budget and payment'],1]];
+function torText(d){
+  const lines=x=>(x||'').split('\n').map(s=>s.trim()).filter(Boolean);
+  const num=x=>lines(x).map((s,i)=>(i+1)+'. '+s).join('\n');
+  const sec=(n,b)=>b&&b.trim()?'\n'+n+'\n'+b+'\n':'';
+  const sw=lang==='sw';
+  return (sw?'TERMS OF REFERENCE (TOR)':'TERMS OF REFERENCE (TOR)')+'\n'+(d.title||'')+(d.org?'\n'+d.org:'')+'\n'+
+   sec(sw?'1. USULI':'1. BACKGROUND',d.bg)+sec(sw?'2. MALENGO':'2. OBJECTIVES',num(d.obj))+sec(sw?'3. WIGO WA KAZI':'3. SCOPE OF WORK',d.scope)+
+   sec(sw?'4. MBINU':'4. METHODOLOGY',d.meth)+sec(sw?'5. MATOKEO YANAYOTARAJIWA':'5. DELIVERABLES',num(d.deliv))+sec(sw?'6. MUDA':'6. TIMELINE',d.dur)+
+   sec(sw?'7. SIFA ZINAZOHITAJIKA':'7. QUALIFICATIONS',d.qual)+sec(sw?'8. TAARIFA NA USIMAMIZI':'8. REPORTING AND SUPERVISION',d.rep)+sec(sw?'9. BAJETI NA MALIPO':'9. BUDGET AND PAYMENT',d.bud);
+}
+function toolTor(v){
+  const d=S.get('tor',{});
+  const pre=h('pre',null,'');
+  const upd=()=>{pre.textContent=torText(d)};
+  v.append(h('p',{class:'sub'},T('Jaza sehemu zote, TOR yako inajengwa chini. Inahifadhiwa kiotomatiki.','Fill in the fields and your TOR builds below. It saves automatically.')));
+  TOR_F.forEach(([k,n,r])=>{
+    const el=r===1?h('input',{value:d[k]||''}):h('textarea',{value:d[k]||'',style:'min-height:'+(r*42)+'px'});
+    el.addEventListener('input',()=>{d[k]=el.value;S.set('tor',d);upd()});
+    v.append(h('label',{class:'f'},L(n)),el);
+  });
+  upd();
+  v.append(h('h3',null,T('TOR yako','Your TOR')),pre,h('div',{style:'height:10px'}),
+    h('div',{class:'grid2'},
+      h('button',{class:'btn',onclick:async()=>{try{await navigator.clipboard.writeText(pre.textContent);toast(T('Imenakiliwa','Copied'))}catch(e){toast(T('Imeshindwa kunakili','Could not copy'))}}},'📋 '+T('Nakili','Copy')),
+      h('button',{class:'btn gold',onclick:()=>openLink('https://wa.me/?text='+encodeURIComponent(pre.textContent))},'💬 WhatsApp')),
+    h('button',{class:'btn bad block',style:'margin-top:8px',onclick:()=>{S.set('tor',{});render()}},T('Futa na uanze upya','Clear and start over')));
+}
+
+/* ---------- ABOUT ---------- */
+function vAbout(v){
+  v.append(h('div',{class:'card',style:'text-align:center'},h('div',{class:'av'},'MM'),h('h2',null,AUTHOR.name),h('div',{class:'note'},T('Mwandishi na mwanzilishi wa Miradi Pocket','Author and creator of Miradi Pocket'))),
+    h('h2',null,T('Kuhusu app hii','About this app')),
+    h('div',{class:'card'},h('p',{style:'margin-top:0'},T('Miradi Pocket ni app ya kielimu kuhusu upangaji na usimamizi wa miradi ya maendeleo ya jamii.','Miradi Pocket is a learning app on planning and managing community development projects.')),
+      h('p',null,T('Inafundisha usanifu wa mradi, mzunguko wa maisha ya mradi, TOR, ufuatiliaji na tathmini (M&E), saikolojia ya mradi, na ubora na usimamizi wa mradi.','It covers project design, the project life cycle, TOR, monitoring and evaluation (M&E), project psychology, and project quality and management.')),
+      h('p',{style:'margin-bottom:0'},T('Imeandaliwa kwa ajili ya wanafunzi, wasimamizi wa miradi, mashirika yasiyo ya kiserikali na viongozi wa jamii.','It is made for students, project managers, NGOs and community leaders.'))),
+    h('h3',null,T('Utakachopata','What you get')),
+    h('div',{class:'card'},[['📘',T('Masomo 6 yenye majaribio','6 topics with quizzes')],['📝',T('Zana ya kuunda TOR','A TOR builder')],['✅',T('Orodha ya hatua za mradi','Project stage checklists')],['🌐',T('Kiswahili na Kiingereza','Swahili and English')],['📴',T('Inafanya kazi bila intaneti','Works offline')]].map(([i,t])=>h('div',{class:'pt'},h('span',null,i),h('span',null,t)))),
+    h('button',{class:'btn block',onclick:()=>go('contact')},'📞 '+T('Wasiliana nami','Contact me')));
+}
+
+/* ---------- CONTACT ---------- */
+function vContact(v){
+  const wa='https://wa.me/'+AUTHOR.intl+'?text='+encodeURIComponent(T('Habari Muniry, nimetoka Miradi Pocket.','Hello Muniry, I am writing from Miradi Pocket.'));
+  const item=(ic,bg,name,small,href,ext)=>h('a',{class:'contact'+(href?'':' off'),href:href||'#',target:ext?'_blank':null,rel:ext?'noopener':null},h('span',{class:'ic',style:'background:'+bg},ic),h('span',{class:'grow'},h('b',null,name),h('small',null,small)));
+  v.append(h('h2',null,T('Mawasiliano','Contact')),h('p',{class:'sub'},AUTHOR.name),
+    item('📞','#166534',T('Piga simu','Call'),AUTHOR.phone,'tel:+'+AUTHOR.intl),
+    item('💬','#0f766e',T('Ujumbe (SMS)','Text message (SMS)'),AUTHOR.phone,'sms:+'+AUTHOR.intl),
+    item('🟢','#25d366','WhatsApp',AUTHOR.phone,wa,1),
+    item('✉️','#b45309','Email',AUTHOR.email,'mailto:'+AUTHOR.email),
+    item('📸','#c13584','Instagram',AUTHOR.ig?AUTHOR.ig:T('Inakuja hivi karibuni','Coming soon'),AUTHOR.ig,1),
+    item('👍','#1877f2','Facebook',AUTHOR.fb?AUTHOR.fb:T('Inakuja hivi karibuni','Coming soon'),AUTHOR.fb,1));
+}
+
+/* ---------- SUBSCRIBE ---------- */
+function vSub(v){
+  const sub=S.get('sub',null);
+  const name=h('input',{placeholder:T('Jina lako','Your name'),value:sub?sub.name:''});
+  const mail=h('input',{type:'email',placeholder:'email@example.com',value:sub?sub.mail:''});
+  const phone=h('input',{type:'tel',placeholder:T('Namba ya simu (si lazima)','Phone (optional)'),value:sub?sub.phone:''});
+  const sel=new Set(sub?sub.int:[]);
+  v.append(h('h2',null,T('Jiunge (Subscribe)','Subscribe')),h('p',{class:'sub'},T('Pata masomo mapya, vidokezo na taarifa za miradi moja kwa moja.','Get new lessons, tips and project updates directly.')),
+    sub?h('div',{class:'tip'},'✅ '+T('Umeomba kujiunga kama ','You requested to join as ')+sub.name+'.'):null,
+    h('div',{class:'card'},h('label',{class:'f'},T('Jina','Name')),name,h('label',{class:'f'},'Email'),mail,h('label',{class:'f'},T('Simu','Phone')),phone,
+      h('label',{class:'f'},T('Napenda kupata','I am interested in')),
+      h('div',{class:'chips'},TOPICS.map(t=>h('button',{class:'chip'+(sel.has(t.id)?' on':''),onclick:e=>{sel.has(t.id)?sel.delete(t.id):sel.add(t.id);e.currentTarget.classList.toggle('on')}},t.ic+' '+L(t.n).split(' (')[0])))));
+  const msg=()=>{
+    if(!name.value.trim()||!/.+@.+\..+/.test(mail.value.trim())){toast(T('Weka jina na email sahihi','Enter a name and a valid email'));return null}
+    const ints=TOPICS.filter(t=>sel.has(t.id)).map(t=>L(t.n)).join(', ')||T('masomo yote','all topics');
+    S.set('sub',{name:name.value.trim(),mail:mail.value.trim(),phone:phone.value.trim(),int:[...sel]});
+    return T('Habari Muniry, naomba kujiunga (subscribe) na Miradi Pocket.\nJina: ','Hello Muniry, I would like to subscribe to Miradi Pocket.\nName: ')+name.value.trim()+'\nEmail: '+mail.value.trim()+(phone.value.trim()?'\n'+T('Simu: ','Phone: ')+phone.value.trim():'')+'\n'+T('Napenda: ','Interested in: ')+ints;
+  };
+  v.append(h('button',{class:'btn block',style:'background:#25d366;color:#fff;margin-bottom:10px',onclick:()=>{const m=msg();if(m)openLink('https://wa.me/'+AUTHOR.intl+'?text='+encodeURIComponent(m))}},'🟢 '+T('Jiunge kupitia WhatsApp','Subscribe via WhatsApp')),
+    h('button',{class:'btn ghost block',onclick:()=>{const m=msg();if(m)openLink('mailto:'+AUTHOR.email+'?subject='+encodeURIComponent('Subscribe - Miradi Pocket')+'&body='+encodeURIComponent(m))}},'✉️ '+T('Jiunge kupitia Email','Subscribe via Email')),
+    h('p',{class:'note',style:'margin-top:12px'},T('Ombi lako litatumwa kwa mwandishi kupitia WhatsApp au email; hakuna taarifa inayotumwa kiotomatiki.','Your request is sent to the author by WhatsApp or email; nothing is sent automatically.')));
+}
+
+/* ---------- boot ---------- */
+document.documentElement.lang=lang;
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
