@@ -1,4 +1,4 @@
-const C="miradi-v1",F=["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png"];
+const C="miradi-v2",F=["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png","./profile.jpg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith(caches.match(e.request).then(m=>{const net=fetch(e.request).then(r=>{if(r&&r.ok){const c=r.clone();caches.open(C).then(x=>x.put(e.request,c))}return r}).catch(()=>m||caches.match("./index.html"));return m||net}))});
+self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith((async()=>{const c=await caches.open(C);try{const r=await Promise.race([fetch(e.request),new Promise((_,j)=>setTimeout(j,3000))]);if(r&&r.ok)c.put(e.request,r.clone());return r}catch(_){return(await c.match(e.request))||(await c.match("./index.html"))}})())});

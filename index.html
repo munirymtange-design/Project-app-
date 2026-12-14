@@ -5,15 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Miradi Pocket</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#14532d">
+<meta name="theme-color" content="#0b0b0d"><meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="claude:search" content="Miradi Pocket is a mobile-first learning app on project planning and management for community development, in Swahili and English. It covers project design, project life cycle, terms of reference (TOR), monitoring and evaluation, project psychology and project quality, with a TOR builder, stage checklists, quizzes, contact and subscribe pages. Green and gold theme.">
+<meta name="claude:search" content="Miradi Pocket is a mobile-first learning app on project planning and management for community development, in Swahili and English. It covers project design, project life cycle, terms of reference (TOR), monitoring and evaluation, project psychology and project quality, with a TOR builder, stage checklists, quizzes, contact and subscribe pages. Black, red, blue and green theme with a personal library for documents, video and audio.">
 <style>
-:root{--bg:#faf7f0;--card:#fff;--ink:#1f2a1f;--mut:#667064;--pri:#166534;--priInk:#fff;--acc:#c58a00;--line:#e6e0d0;--soft:#e8f3e8;--h1:#14532d;--h2:#1f7a3f;--ok:#15803d;--bad:#b91c1c}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1710;--card:#16211a;--ink:#eaf1e6;--mut:#9bac98;--pri:#4ade80;--priInk:#052e16;--acc:#facc15;--line:#243427;--soft:#183321;--h1:#0b3a1d;--h2:#14532d;--ok:#4ade80;--bad:#f87171}}
+:root{color-scheme:dark;--bg:#0b0b0d;--card:#151519;--ink:#f3f3f5;--mut:#9d9da8;--pri:#e11d2e;--priInk:#fff;--blue:#3b82f6;--green:#22c55e;--acc:#22c55e;--line:#27272e;--soft:#1d1d24;--ok:#22c55e;--bad:#ef4444}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overscroll-behavior:none}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -23,68 +22,95 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
 <body>
 <style>
 #app{max-width:600px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
-header{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff}
+header{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:#000;position:relative}
+header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--pri) 0 33%,var(--blue) 33% 66%,var(--green) 66%)}
 header h1{font-size:18px;margin:0;display:flex;gap:10px;align-items:center}
-.logo{width:32px;height:32px;border-radius:10px;background:#facc15;color:#14532d;display:grid;place-items:center;font-size:18px}
-.lang{display:flex;border:1px solid rgba(255,255,255,.45);border-radius:999px;overflow:hidden}
-.lang button{border:0;background:none;color:#fff;padding:6px 12px;font-weight:700;font-size:13px}
-.lang button.on{background:#facc15;color:#14532d}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--pri);color:#fff;display:grid;place-items:center;font-size:18px}
+.lang{display:flex;border:1px solid #3a3a44;border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;color:#cfcfd6;padding:6px 12px;font-weight:700;font-size:13px}
+.lang button.on{background:var(--pri);color:#fff}
 main{flex:1;overflow-y:auto;padding:16px;-webkit-overflow-scrolling:touch}
-nav{display:grid;grid-template-columns:repeat(6,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav button{border:0;background:none;color:var(--mut);padding:8px 0 7px;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
-nav button span{font-size:20px;line-height:1}
-nav button.on{color:var(--pri);font-weight:800}
+nav{display:grid;grid-template-columns:repeat(7,1fr);background:#000;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;background:none;color:var(--mut);padding:8px 0 7px;font-size:9.5px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;position:relative}
+nav button span{font-size:19px;line-height:1}
+nav button.on{color:#fff;font-weight:800}
+nav button.on:before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:3px;border-radius:0 0 4px 4px;background:var(--pri)}
 h2{font-size:21px;margin:0 0 4px}
-h3{font-size:14px;margin:20px 0 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+h3{font-size:13px;margin:20px 0 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
 .sub{color:var(--mut);margin:0 0 14px;font-size:14.5px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-.hero{background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff;border-radius:20px;padding:20px 18px;margin-bottom:16px;position:relative;overflow:hidden}
-.hero h2{font-size:24px;line-height:1.2}
-.hero p{margin:8px 0 14px;opacity:.92;font-size:14.5px}
-.hero:after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:rgba(250,204,21,.22)}
+.hero{background:linear-gradient(135deg,#0a2a73 0%,#0d1b3d 55%,#0b0b0d 100%);border:1px solid #1e3a8a;border-radius:20px;padding:18px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-40px;bottom:-40px;width:140px;height:140px;border-radius:50%;background:rgba(225,29,46,.28)}
+.hero h2{font-size:23px;line-height:1.2}
+.hero p{margin:10px 0 14px;opacity:.92;font-size:14.5px;position:relative}
+.hero .btn{position:relative}
+.hrow{display:flex;gap:14px;align-items:center;position:relative}
+.ph{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;border:3px solid transparent;background:linear-gradient(#0b0b0d,#0b0b0d) padding-box,conic-gradient(var(--pri),var(--blue),var(--green),var(--pri)) border-box}
 .row{display:flex;gap:10px;align-items:center}
 .grow{flex:1;min-width:0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn{border:0;border-radius:12px;background:var(--pri);color:var(--priInk);padding:12px 16px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit}
-.btn.gold{background:#facc15;color:#14532d}
-.btn.ghost{background:var(--soft);color:var(--pri)}
+.btn.gold{background:var(--green);color:#03150a}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.ghost{background:var(--soft);color:#8ab4ff;border:1px solid var(--line)}
 .btn.bad{background:none;color:var(--bad)}
 .btn.sm{padding:8px 12px;font-size:13px;border-radius:10px}
 .btn.block{width:100%}
-.btn.off{opacity:.5;pointer-events:none}
-input,select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 12px;font:inherit}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#0f0f13;color:var(--ink);border-radius:12px;padding:11px 12px;font:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);outline-offset:0}
 textarea{min-height:84px;resize:vertical}
 label.f{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px;font-weight:600}
 .tile{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:13px;margin-bottom:10px;font:inherit;position:relative}
-.tile .ic{width:46px;height:46px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:23px;flex:none}
+.tile .ic{width:46px;height:46px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:23px;flex:none;border:1px solid var(--line)}
+.tile:nth-of-type(3n+1) .ic{box-shadow:inset 0 -3px 0 var(--pri)}
+.tile:nth-of-type(3n+2) .ic{box-shadow:inset 0 -3px 0 var(--blue)}
+.tile:nth-of-type(3n) .ic{box-shadow:inset 0 -3px 0 var(--green)}
 .tile b{display:block}.tile small{color:var(--mut)}
-.tile .ck{position:absolute;right:12px;top:12px;color:var(--ok);font-weight:800}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
-.stat b{font-size:24px;display:block;color:var(--pri)}
+.tile .ck{position:absolute;right:12px;top:12px;color:var(--green);font-weight:800}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;border-top:3px solid var(--pri)}
+.stat:nth-child(2){border-top-color:var(--blue)}.stat:nth-child(3){border-top-color:var(--green)}.stat:nth-child(4){border-top-color:#fff}
+.stat b{font-size:24px;display:block}
 .stat small{color:var(--mut)}
 .pt{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .pt:last-child{border:0}
-.pt i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--pri);color:var(--priInk);font-style:normal;font-weight:800;font-size:13px;display:grid;place-items:center;margin-top:2px}
-.tip{background:color-mix(in srgb,var(--acc) 15%,var(--card));border-left:4px solid var(--acc);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:14.5px}
+.pt i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--pri);color:#fff;font-style:normal;font-weight:800;font-size:13px;display:grid;place-items:center;margin-top:2px}
+.pt:nth-child(3n+2) i{background:var(--blue)}.pt:nth-child(3n) i{background:var(--green);color:#03150a}
+.tip{background:#0f1c36;border-left:4px solid var(--blue);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:14.5px}
 .opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;margin-bottom:8px;font:inherit}
-.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
-.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.opt.ok{border-color:var(--ok);background:#0f2a1a}
+.opt.no{border-color:var(--bad);background:#2d1114}
 .chk{display:flex;gap:12px;align-items:flex-start;padding:9px 0}
-.chk input{width:22px;height:22px;flex:none;margin-top:2px}
-.chk.done span{text-decoration:line-through;opacity:.55}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--green)}
+.chk.done span{text-decoration:line-through;opacity:.5}
 .prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 4px}
-.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--acc));transition:width .3s}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--blue),var(--green));transition:width .3s}
 .note{font-size:12.5px;color:var(--mut)}
-pre{white-space:pre-wrap;word-break:break-word;font:13.5px/1.55 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0}
+.empty{text-align:center;color:var(--mut);padding:26px 10px}
+.empty big{font-size:38px;display:block}
+pre{white-space:pre-wrap;word-break:break-word;font:13.5px/1.55 ui-monospace,Menlo,monospace;background:#0f0f13;border:1px solid var(--line);border-radius:12px;padding:12px;margin:0}
 .contact{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px}
 .contact .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:22px;flex:none;color:#fff}
 .contact b{display:block}.contact small{color:var(--mut);word-break:break-all}
 .contact.off{opacity:.55;pointer-events:none}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:14px}
-.chip.on{background:var(--pri);color:var(--priInk);border-color:var(--pri)}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;max-width:88%}
-.av{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--h1),var(--h2));color:#facc15;display:grid;place-items:center;font-size:34px;font-weight:800;margin:0 auto 10px}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;max-width:88%}
+.avimg{width:132px;height:132px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px;border:4px solid transparent;background:linear-gradient(#0b0b0d,#0b0b0d) padding-box,conic-gradient(var(--pri),var(--blue),var(--green),var(--pri)) border-box}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;max-width:600px;margin:0 auto}
+.sheet .top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid var(--line);background:#000}
+.sheet .top b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet .body{flex:1;overflow:auto;padding:14px}
+.sheet video,.sheet img{width:100%;border-radius:12px;background:#000}
+.sheet audio{width:100%}
+.sheet iframe{width:100%;height:100%;min-height:70vh;border:0;border-radius:12px;background:#fff}
+.sheet pre{background:none;border:0;padding:0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:30;display:grid;place-items:center;padding:20px}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;max-width:360px;width:100%}
+.warn{background:#2a1d05;border:1px solid #b45309;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.libitem{display:flex;gap:10px;align-items:center;padding:10px 12px}
+.libitem .li{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;flex:none;background:var(--soft)}
+.k-video .li{box-shadow:inset 0 -3px 0 var(--pri)}.k-audio .li{box-shadow:inset 0 -3px 0 var(--blue)}.k-doc .li,.k-note .li{box-shadow:inset 0 -3px 0 var(--green)}.k-image .li{box-shadow:inset 0 -3px 0 #fff}
 </style>
 <div id="app">
   <header>
@@ -96,7 +122,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:13.5px/1.55 ui-monospace,Men
 </div>
 <script>
 "use strict";
-const AUTHOR={name:"Muniry Mtange",email:"hajimzee531@gmail.com",phone:"0613836705",intl:"255613836705",ig:"",fb:""};
+const AUTHOR={name:"Muniry Mtange",email:"hajimzee531@gmail.com",phone:"0613836705",intl:"255613836705",ig:"https://instagram.com/Muniryradiant",igName:"@Muniryradiant",fb:"https://www.facebook.com/search/top?q=Muniry%20mtange",fbName:"Muniry Mtange"};
 const $=s=>document.querySelector(s);
 function h(tag,props,...kids){
   const e=document.createElement(tag);
@@ -213,14 +239,14 @@ const STAGES=[
 ];
 
 /* ---------- navigation ---------- */
-const TABS=[['home','🏠',['Nyumbani','Home']],['learn','📘',['Masomo','Learn']],['tools','🧰',['Zana','Tools']],['about','ℹ️',['Kuhusu','About']],['contact','📞',['Mawasiliano','Contact']],['sub','✉️',['Jiunge','Subscribe']]];
+const TABS=[['home','🏠',['Nyumbani','Home']],['learn','📘',['Masomo','Learn']],['lib','🗂️',['Maktaba','Library']],['tools','🧰',['Zana','Tools']],['about','ℹ️',['Kuhusu','About']],['contact','📞',['Wasiliana','Contact']],['sub','✉️',['Jiunge','Join']]];
 let tab=S.get('tab','home'),topic=null;
 function go(t,tp){tab=t;topic=tp||null;S.set('tab',t);render();$('#view').scrollTop=0}
 function render(){
   $('#langsw').replaceChildren(...['sw','en'].map(l=>h('button',{class:lang===l?'on':'',onclick:()=>{lang=l;S.set('lang',l);document.documentElement.lang=l;render()}},l.toUpperCase())));
   $('#nav').replaceChildren(...TABS.map(t=>h('button',{class:tab===t[0]?'on':'',onclick:()=>go(t[0])},h('span',null,t[1]),T(...t[2]))));
   const v=$('#view');v.replaceChildren();
-  ({home:vHome,learn:vLearn,tools:vTools,about:vAbout,contact:vContact,sub:vSub}[tab]||vHome)(v);
+  ({home:vHome,learn:vLearn,lib:vLib,tools:vTools,about:vAbout,contact:vContact,sub:vSub}[tab]||vHome)(v);
 }
 
 /* ---------- HOME ---------- */
@@ -230,7 +256,7 @@ function vHome(v){
   const best=Object.values(qs);
   const done=S.get('chk',{});const totalItems=STAGES.reduce((a,s)=>a+s[2].length,0);
   const doneItems=Object.values(done).filter(Boolean).length;
-  v.append(h('div',{class:'hero'},h('h2',null,T('Panga na simamia miradi ya maendeleo ya jamii','Plan and manage community development projects')),
+  v.append(h('div',{class:'hero'},h('div',{class:'hrow'},h('h2',{class:'grow'},T('Panga na simamia miradi ya maendeleo ya jamii','Plan and manage community development projects')),h('img',{class:'ph',src:'profile.jpg',alt:AUTHOR.name})),
     h('p',null,T('Jifunze usanifu wa mradi, TOR, M&E, saikolojia na ubora, popote ulipo.','Learn project design, TOR, M&E, psychology and quality, wherever you are.')),
     h('button',{class:'btn gold',onclick:()=>go('learn')},T('Anza kujifunza','Start learning')+' →')),
     h('div',{class:'grid2'},
@@ -240,6 +266,7 @@ function vHome(v){
       h('div',{class:'stat'},h('b',null,'🌱'),h('small',null,T('Endelea hivyo!','Keep growing!')))),
     h('h3',null,T('Masomo','Topics')));
   TOPICS.forEach(t=>v.append(h('button',{class:'tile',onclick:()=>go('learn',t.id)},h('span',{class:'ic'},t.ic),h('span',{class:'grow'},h('b',null,L(t.n)),h('small',null,L(t.sum).slice(0,64)+'…')),read[t.id]?h('span',{class:'ck'},'✓'):null)));
+  v.append(h('button',{class:'tile',onclick:()=>go('lib')},h('span',{class:'ic'},'🗂️'),h('span',{class:'grow'},h('b',null,T('Maktaba yangu','My library')),h('small',null,T('Hifadhi nyaraka, video na sauti zako','Keep your documents, videos and audio')))));
   v.append(h('div',{class:'card',style:'text-align:center'},h('b',null,T('Pata masomo na taarifa mpya','Get new lessons and updates')),h('div',{style:'height:10px'}),h('button',{class:'btn block',onclick:()=>go('sub')},'✉️ '+T('Jiunge (Subscribe)','Subscribe'))),
     h('p',{class:'note',style:'text-align:center'},T('Imetayarishwa na ','Made by ')+AUTHOR.name));
 }
@@ -320,13 +347,13 @@ function toolTor(v){
 
 /* ---------- ABOUT ---------- */
 function vAbout(v){
-  v.append(h('div',{class:'card',style:'text-align:center'},h('div',{class:'av'},'MM'),h('h2',null,AUTHOR.name),h('div',{class:'note'},T('Mwandishi na mwanzilishi wa Miradi Pocket','Author and creator of Miradi Pocket'))),
+  v.append(h('div',{class:'card',style:'text-align:center'},h('img',{class:'avimg',src:'profile.jpg',alt:AUTHOR.name}),h('h2',null,AUTHOR.name),h('div',{class:'note'},T('Mwandishi na mwanzilishi wa Miradi Pocket','Author and creator of Miradi Pocket'))),
     h('h2',null,T('Kuhusu app hii','About this app')),
     h('div',{class:'card'},h('p',{style:'margin-top:0'},T('Miradi Pocket ni app ya kielimu kuhusu upangaji na usimamizi wa miradi ya maendeleo ya jamii.','Miradi Pocket is a learning app on planning and managing community development projects.')),
       h('p',null,T('Inafundisha usanifu wa mradi, mzunguko wa maisha ya mradi, TOR, ufuatiliaji na tathmini (M&E), saikolojia ya mradi, na ubora na usimamizi wa mradi.','It covers project design, the project life cycle, TOR, monitoring and evaluation (M&E), project psychology, and project quality and management.')),
       h('p',{style:'margin-bottom:0'},T('Imeandaliwa kwa ajili ya wanafunzi, wasimamizi wa miradi, mashirika yasiyo ya kiserikali na viongozi wa jamii.','It is made for students, project managers, NGOs and community leaders.'))),
     h('h3',null,T('Utakachopata','What you get')),
-    h('div',{class:'card'},[['📘',T('Masomo 6 yenye majaribio','6 topics with quizzes')],['📝',T('Zana ya kuunda TOR','A TOR builder')],['✅',T('Orodha ya hatua za mradi','Project stage checklists')],['🌐',T('Kiswahili na Kiingereza','Swahili and English')],['📴',T('Inafanya kazi bila intaneti','Works offline')]].map(([i,t])=>h('div',{class:'pt'},h('span',null,i),h('span',null,t)))),
+    h('div',{class:'card'},[['📘',T('Masomo 6 yenye majaribio','6 topics with quizzes')],['📝',T('Zana ya kuunda TOR','A TOR builder')],['✅',T('Orodha ya hatua za mradi','Project stage checklists')],['🌐',T('Kiswahili na Kiingereza','Swahili and English')],['🗂️',T('Maktaba ya nyaraka, video na sauti zako','A library for your documents, video and audio')],['📴',T('Inafanya kazi bila intaneti','Works offline')]].map(([i,t])=>h('div',{class:'pt'},h('span',null,i),h('span',null,t)))),
     h('button',{class:'btn block',onclick:()=>go('contact')},'📞 '+T('Wasiliana nami','Contact me')));
 }
 
@@ -334,13 +361,14 @@ function vAbout(v){
 function vContact(v){
   const wa='https://wa.me/'+AUTHOR.intl+'?text='+encodeURIComponent(T('Habari Muniry, nimetoka Miradi Pocket.','Hello Muniry, I am writing from Miradi Pocket.'));
   const item=(ic,bg,name,small,href,ext)=>h('a',{class:'contact'+(href?'':' off'),href:href||'#',target:ext?'_blank':null,rel:ext?'noopener':null},h('span',{class:'ic',style:'background:'+bg},ic),h('span',{class:'grow'},h('b',null,name),h('small',null,small)));
-  v.append(h('h2',null,T('Mawasiliano','Contact')),h('p',{class:'sub'},AUTHOR.name),
-    item('📞','#166534',T('Piga simu','Call'),AUTHOR.phone,'tel:+'+AUTHOR.intl),
-    item('💬','#0f766e',T('Ujumbe (SMS)','Text message (SMS)'),AUTHOR.phone,'sms:+'+AUTHOR.intl),
-    item('🟢','#25d366','WhatsApp',AUTHOR.phone,wa,1),
-    item('✉️','#b45309','Email',AUTHOR.email,'mailto:'+AUTHOR.email),
-    item('📸','#c13584','Instagram',AUTHOR.ig?AUTHOR.ig:T('Inakuja hivi karibuni','Coming soon'),AUTHOR.ig,1),
-    item('👍','#1877f2','Facebook',AUTHOR.fb?AUTHOR.fb:T('Inakuja hivi karibuni','Coming soon'),AUTHOR.fb,1));
+  v.append(h('div',{class:'row',style:'margin-bottom:16px'},h('img',{class:'ph',src:'profile.jpg',alt:AUTHOR.name,style:'width:68px;height:68px'}),h('div',null,h('h2',{style:'margin:0'},T('Wasiliana nami','Get in touch')),h('div',{class:'sub',style:'margin:0'},AUTHOR.name))),
+    item('📞','#e11d2e',T('Piga simu','Call'),AUTHOR.phone,'tel:+'+AUTHOR.intl),
+    item('💬','#2563eb',T('Ujumbe (SMS)','Text message (SMS)'),AUTHOR.phone,'sms:+'+AUTHOR.intl),
+    item('🟢','#16a34a','WhatsApp',AUTHOR.phone,wa,1),
+    item('✉️','#b91c1c','Email',AUTHOR.email,'mailto:'+AUTHOR.email),
+    item('📸','#c13584','Instagram',AUTHOR.igName,AUTHOR.ig,1),
+    item('👍','#1877f2','Facebook',AUTHOR.fbName,AUTHOR.fb,1),
+    h('button',{class:'btn ghost block',onclick:()=>go('sub')},'✉️ '+T('Jiunge (Subscribe)','Subscribe')));
 }
 
 /* ---------- SUBSCRIBE ---------- */
@@ -366,8 +394,89 @@ function vSub(v){
     h('p',{class:'note',style:'margin-top:12px'},T('Ombi lako litatumwa kwa mwandishi kupitia WhatsApp au email; hakuna taarifa inayotumwa kiotomatiki.','Your request is sent to the author by WhatsApp or email; nothing is sent automatically.')));
 }
 
+/* ---------- LIBRARY (documents, video, audio) ---------- */
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const sz=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(0)+' KB':n<1073741824?(n/1048576).toFixed(1)+' MB':(n/1073741824).toFixed(2)+' GB';
+function ask(msg,yes){
+  return new Promise(res=>{
+    const done=v=>{m.remove();res(v)};
+    const m=h('div',{class:'modal'},h('div',{class:'box'},h('p',{style:'margin-top:0'},msg),
+      h('div',{class:'row',style:'justify-content:flex-end'},h('button',{class:'btn ghost sm',onclick:()=>done(false)},T('Ghairi','Cancel')),h('button',{class:'btn sm',onclick:()=>done(true)},yes||T('Ndiyo','Yes')))));
+    document.body.append(m);
+  });
+}
+const FS={db:null,persist:false,mem:new Map(),
+  open(){return new Promise(res=>{try{const r=indexedDB.open('miradi-pocket',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});r.onsuccess=()=>{this.db=r.result;this.persist=true;res()};r.onerror=()=>res();r.onblocked=()=>res()}catch(e){res()}})},
+  req(mode,fn){return new Promise((res,rej)=>{try{const tx=this.db.transaction('f',mode);const rq=fn(tx.objectStore('f'));tx.oncomplete=()=>res(rq&&rq.result);tx.onerror=tx.onabort=()=>rej(tx.error||new Error('db'))}catch(e){rej(e)}})},
+  async all(){return this.db?(await this.req('readonly',s=>s.getAll()))||[]:[...this.mem.values()]},
+  async get(id){return this.db?this.req('readonly',s=>s.get(id)):this.mem.get(id)},
+  async put(r){if(this.db)await this.req('readwrite',s=>s.put(r));else this.mem.set(r.id,r)},
+  async del(id){if(this.db)await this.req('readwrite',s=>s.delete(id));else this.mem.delete(id)}
+};
+let lib={filter:'all',items:null};
+const KIC={doc:'📄',video:'🎬',audio:'🎧',image:'🖼️',note:'📝'};
+function kindOf(f){
+  const t=f.type||'',n=f.name.toLowerCase();
+  if(t.startsWith('video/')||/\.(mp4|webm|mov|m4v|3gp|mkv)$/.test(n))return 'video';
+  if(t.startsWith('audio/')||/\.(mp3|wav|ogg|m4a|aac|opus)$/.test(n))return 'audio';
+  if(t.startsWith('image/'))return 'image';
+  return 'doc';
+}
+async function loadLib(){try{lib.items=(await FS.all()).sort((a,b)=>b.added-a.added)}catch(e){lib.items=[]}if(tab==='lib')render()}
+async function addFiles(files){
+  let ok=0,fail=0;
+  for(const f of files){try{await FS.put({id:uid(),kind:kindOf(f),name:f.name,type:f.type,size:f.size,added:Date.now(),blob:f});ok++}catch(e){fail++}}
+  if(ok)toast(T('Imehifadhiwa: ','Saved: ')+ok);
+  if(fail)toast(T('Haikuhifadhiwa (nafasi imejaa?): ','Not saved (storage full?): ')+fail);
+  loadLib();
+}
+function vLib(v){
+  const inp=h('input',{type:'file',multiple:true,accept:'.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.csv,video/*,audio/*,image/*',style:'display:none',onchange:e=>{addFiles([...e.target.files]);e.target.value=''}});
+  v.append(h('h2',null,T('Maktaba yangu','My library')),h('p',{class:'sub'},T('Hifadhi nyaraka, video, sauti na noti zako mwenyewe.','Keep your own documents, videos, audio and notes.')),inp);
+  if(!FS.persist)v.append(h('div',{class:'warn'},T('Hifadhi ya kudumu haipatikani kwenye kivinjari hiki. Faili zitapotea ukifunga app.','Permanent storage is not available in this browser. Files will be lost when you close the app.')));
+  v.append(h('div',{class:'grid2',style:'margin-bottom:12px'},h('button',{class:'btn',onclick:()=>inp.click()},'⬆ '+T('Pakia faili','Upload files')),h('button',{class:'btn blue',onclick:()=>openNote()},'📝 '+T('Noti mpya','New note'))));
+  const F=[['all',T('Zote','All')],['doc',T('Nyaraka','Documents')],['video','Video'],['audio',T('Sauti','Audio')],['image',T('Picha','Images')]];
+  v.append(h('div',{class:'chips',style:'margin-bottom:12px'},F.map(([k,n])=>h('button',{class:'chip'+(lib.filter===k?' on':''),onclick:()=>{lib.filter=k;render()}},n))));
+  if(lib.items==null){v.append(h('div',{class:'empty'},'…'));loadLib();return}
+  const items=lib.items.filter(i=>lib.filter==='all'||i.kind===lib.filter||(lib.filter==='doc'&&i.kind==='note'));
+  if(!items.length)v.append(h('div',{class:'empty'},h('big',null,'🗂️'),T('Hakuna kitu hapa bado. Pakia faili au andika noti.','Nothing here yet. Upload a file or write a note.')));
+  items.forEach(i=>v.append(h('div',{class:'card libitem k-'+i.kind},
+    h('button',{class:'row grow',style:'border:0;background:none;color:inherit;text-align:left;font:inherit;padding:0;min-width:0',onclick:()=>openItem(i.id)},
+      h('span',{class:'li'},KIC[i.kind]||'📄'),
+      h('span',{class:'grow',style:'min-width:0'},h('b',{style:'display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap'},i.name),h('small',{class:'note'},(i.kind==='note'?T('Noti','Note'):sz(i.size))+' · '+new Date(i.added).toLocaleDateString(lang==='sw'?'sw-TZ':'en')))),
+    h('button',{class:'btn bad sm',onclick:async()=>{if(await ask(T('Futa "','Delete "')+i.name+'"?',T('Futa','Delete'))){await FS.del(i.id);loadLib()}}},'🗑'))));
+  v.append(h('p',{class:'note'},T('Faili zako zinahifadhiwa kwenye simu hii pekee. Hazipelekwi popote.','Your files stay on this phone only. They are not sent anywhere.')));
+  if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(e=>{if(e&&e.quota&&tab==='lib')v.append(h('p',{class:'note'},T('Nafasi iliyotumika: ','Storage used: ')+sz(e.usage||0)+' / '+sz(e.quota)))}).catch(()=>{});
+}
+function sheet(title,body,onclose){
+  const s=h('div',{class:'sheet'},h('div',{class:'top'},h('button',{class:'btn ghost sm',onclick:()=>{s.remove();onclose&&onclose()}},'← '+T('Rudi','Back')),h('b',null,title)),h('div',{class:'body'},body));
+  document.body.append(s);return s;
+}
+async function openItem(id){
+  const r=await FS.get(id);if(!r)return;
+  if(r.kind==='note')return openNote(r);
+  const url=URL.createObjectURL(r.blob);let body;
+  if(r.kind==='video')body=h('video',{src:url,controls:true,playsinline:true,preload:'metadata'});
+  else if(r.kind==='audio')body=h('div',{class:'card',style:'text-align:center;padding:30px 14px'},h('div',{style:'font-size:56px'},'🎧'),h('p',null,r.name),h('audio',{src:url,controls:true,preload:'metadata'}));
+  else if(r.kind==='image')body=h('img',{src:url,alt:r.name});
+  else if(/\.pdf$/i.test(r.name)||r.type==='application/pdf')body=h('div',null,h('iframe',{src:url,title:r.name}),h('p',{class:'note'},T('Kama PDF haionekani, kivinjari chako kinaweza kuwa hakiruhusu onyesho hapa.','If the PDF does not show, your browser may not allow previews here.')));
+  else if(/^text\//.test(r.type)||/\.(txt|csv)$/i.test(r.name)){body=h('pre',null,'…');r.blob.text().then(t=>{body.textContent=t.slice(0,200000)})}
+  else body=h('div',{class:'empty'},h('big',null,'📄'),T('Faili hii imehifadhiwa salama, lakini haiwezi kuonyeshwa ndani ya app. (Word, Excel, PowerPoint hazionyeshwi hapa.)','This file is stored safely, but it cannot be previewed inside the app. (Word, Excel and PowerPoint files are not previewed here.)'));
+  sheet(r.name,body,()=>URL.revokeObjectURL(url));
+}
+function openNote(r){
+  const title=h('input',{placeholder:T('Kichwa cha noti','Note title'),value:r?r.name:''});
+  const text=h('textarea',{placeholder:T('Andika hapa…','Write here…'),style:'min-height:55vh',value:r?r.text:''});
+  const s=sheet(r?r.name:T('Noti mpya','New note'),h('div',null,title,h('div',{style:'height:8px'}),text,h('div',{style:'height:10px'}),
+    h('button',{class:'btn block',onclick:async()=>{
+      const name=title.value.trim()||T('Noti bila kichwa','Untitled note');
+      try{await FS.put({id:r?r.id:uid(),kind:'note',name,text:text.value,size:text.value.length,added:r?r.added:Date.now()});toast(T('Imehifadhiwa','Saved'));s.remove();loadLib()}catch(e){toast(T('Imeshindwa kuhifadhi','Could not save'))}
+    }},T('Hifadhi','Save'))));
+}
+
 /* ---------- boot ---------- */
 document.documentElement.lang=lang;
+FS.open().then(()=>{if(tab==='lib')render();loadLib()});
 render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
